@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; connect-src https://pqnqzxlxhrgxicazrexd.supabase.co https://accounts.google.com/gsi/; img-src 'self' data:; form-action 'self'; base-uri 'none'">
+<title>Connect to Stash</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 17px/1.5 system-ui, sans-serif; color: #2b2622; background: #faf6f0; margin: 0; }
+  main { max-width: 440px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+  p, ul { margin: 0 0 16px; } ul { padding-left: 22px; }
+  a { color: #7a3f12; }
+  [hidden] { display: none !important; }
+  label { display: block; font-size: 15px; font-weight: 600; margin: 0 0 14px; }
+  input { display: block; width: 100%; font: inherit; font-weight: 400; margin-top: 4px; padding: 11px 12px; color: inherit; background: #fff; border: 1px solid #8d8176; border-radius: 10px; }
+  button { font: inherit; font-weight: 600; width: 100%; min-height: 48px; border-radius: 10px; border: 1px solid #7a3f12; background: #7a3f12; color: #fff; cursor: pointer; margin: 0 0 12px; }
+  button.quiet { background: transparent; color: #7a3f12; }
+  button:disabled { opacity: .55; cursor: default; }
+  :focus-visible { outline: 3px solid #d08a4e; outline-offset: 2px; }
+  #google { min-height: 44px; margin-bottom: 20px; }
+  .or { font-size: 15px; color: #6b6058; margin-bottom: 14px; }
+  .small { font-size: 15px; color: #6b6058; }
+  .box { border: 1px solid #ddd0c2; border-radius: 12px; background: #fff; padding: 14px 16px; margin: 0 0 16px; }
+  .box b { overflow-wrap: anywhere; }
+  .warn { border-color: #a3341f; background: #fdeeea; }
+  #problem { color: #a3341f; font-weight: 600; }
+</style>
+</head>
+<body><main>
+
+<section id="wait"><p role="status">One moment…</p>
+<noscript><p>This page needs JavaScript.</p></noscript></section>
+
+<section id="note" hidden><h1>Connect to Stash</h1><p id="note-text"></p></section>
+
+<section id="sign-in" hidden>
+  <h1>Sign in to Stash</h1>
+  <p>An assistant wants to connect to Stash. Sign in with your Stash account first. You can still say no after that.</p>
+  <div id="google"></div>
+  <p class="or">Or with your email:</p>
+  <form id="form">
+    <label>Email <input id="email" type="email" autocomplete="username" required></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+  </form>
+</section>
+
+<section id="consent" hidden>
+  <h1 id="title"></h1>
+  <div class="box">
+    <p>It calls itself <b id="client"></b> and sends you back to <b id="host"></b>.</p>
+    <p class="small" style="margin:0">You're signed in as <b id="me"></b>.</p>
+  </div>
+  <div class="box warn" id="unknown" hidden><b>Stash doesn't know this address.</b> It isn't Claude's or Gemini's. If you're not sure what this is, press Don't allow.</div>
+  <p>If you allow it, it can see and change everything in Stash for you:</p>
+  <ul>
+    <li>Storage, Chores and the family calendar</li>
+    <li>Money, with balances and transactions. The PIN doesn't apply here.</li>
+  </ul>
+  <p>Only allow this if you just started it yourself.</p>
+  <button id="allow">Allow</button>
+  <button id="deny" class="quiet">Don't allow</button>
+</section>
+
+<p id="problem" role="alert"></p>
+</main>
+<script src="supabase-2.121.0.js"></script>
+<script src="connect.js"></script>
+</body></html>
